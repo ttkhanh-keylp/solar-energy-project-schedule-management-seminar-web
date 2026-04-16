@@ -1,0 +1,27 @@
+body {
+  background-color: #1A2B48;
+  color: #FFFFFF;
+  font-family: Arial;
+  margin: 0;
+}
+
+header {
+  background-color: #FFB800;
+  color: black;
+  padding: 20px;
+  text-align: center;
+}
+
+section {
+  padding: 20px;
+}
+
+a {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  background: #FFB800;
+  color: black;
+  text-decoration: none;
+  border-radius: 5px;
+}

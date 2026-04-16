@@ -1,0 +1,14 @@
+# Các file hệ thống
+.DS_Store
+Thumbs.db
+
+# Thư mục cấu hình IDE
+.vscode/
+
+# Các file chứa API Key (để bảo mật sau này)
+.env
+config.js
+
+# Các file Python tạm thời (nếu bạn dùng build_web.py để tạo cấu trúc)
+__pycache__/
+*.py[cod]

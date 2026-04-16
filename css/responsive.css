@@ -1,0 +1,50 @@
+/* Thiết lập cho màn hình điện thoại và máy tính bảng nhỏ */
+@media (max-width: 768px) {
+    /* 1. Header & Navigation */
+    header {
+        padding: 15px 10px;
+    }
+    
+    nav {
+        display: flex;
+        flex-wrap: wrap; /* Cho phép menu tự xuống dòng */
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 14px;
+        flex: 1 1 40%; /* Mỗi nút chiếm khoảng gần nửa chiều ngang */
+        text-align: center;
+    }
+
+    /* 2. Tiêu đề chính */
+    h1 {
+        font-size: 1.5rem !important;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    /* 3. QUAN TRỌNG: Ép các thẻ thông số xếp hàng dọc */
+    .container-indicators, 
+    .indicators-container, 
+    .stats-container, 
+    main section div[style*="display: flex"] { 
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+    }
+
+    /* 4. Tối ưu kích thước thẻ (Card) */
+    .card, section > div > div {
+        width: 90% !important;
+        margin: 0 auto;
+    }
+
+    /* 5. Biểu đồ và hình ảnh */
+    canvas, img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}

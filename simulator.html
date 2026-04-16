@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Tiến độ Dự án Solar</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="simulator.html">Mô phỏng</a>
+        <a href="library.html">Thư viện</a>
+        <a href="ai-lab.html">AI Lab</a>
+    </nav>
+
+    <main id="content">
+    <h1>Trung tâm Điều hành & Dự báo Tiến độ Solar</h1>
+
+    <!-- SLIDER -->
+    <div class="control-box">
+        <label>Rút ngắn tiến độ (tuần):</label>
+        <input type="range" id="weeks" min="0" max="5" value="0">
+        <span id="weeksValue">0</span>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>Rút ngắn</h3>
+            <p id="reduced">0 tuần</p>
+        </div>
+
+        <div class="card">
+            <h3>Thời gian mới</h3>
+            <p id="duration">0 tuần</p>
+        </div>
+
+        <div class="card">
+            <h3>Chi phí tăng</h3>
+            <p id="cost">0 triệu VNĐ</p>
+        </div>
+    </div>
+
+    <!-- RESULT LIST -->
+    <div id="resultBox"></div>
+
+    <!-- CHART -->
+    <canvas id="myChart" height="100"></canvas>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/simulator.js"></script>
+</body>
+</html>
