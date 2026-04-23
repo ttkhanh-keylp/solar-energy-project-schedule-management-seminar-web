@@ -1,27 +1,1155 @@
 body {
-  background-color: #1A2B48;
-  color: #FFFFFF;
-  font-family: Arial;
-  margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-white);
+    margin: 0;
+    line-height: 1.6;
 }
 
-header {
-  background-color: #FFB800;
-  color: black;
-  padding: 20px;
-  text-align: center;
+.main-header {
+    position: relative;
+    background-image: url('../assets/images/renewable_system_2.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 2rem;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    border-bottom: 4px solid var(--accent-gold);
+    overflow: hidden;
 }
 
-section {
-  padding: 20px;
+.header-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 100%);
+    z-index: 1;
 }
 
-a {
-  display: inline-block;
-  margin: 10px;
-  padding: 10px 20px;
-  background: #FFB800;
-  color: black;
-  text-decoration: none;
-  border-radius: 5px;
+.header-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
 }
+
+.project-logo {
+    height: 70px;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.project-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.project-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-left: px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center; /* Giúp logo và cụm chữ thẳng hàng ngang */
+    gap: 2px;
+}
+
+.divider {
+    width: 5px;
+    height: 42px;
+    background: rgba(248, 250, 252, 0.35);
+    margin: 0 16px;
+    style="width: 3px;
+    height: 25px;
+    background: #ffb824;
+    border-radius: 2px;   
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px; /* Bo tròn hẳn nhìn sẽ hiện đại hơn */
+    background: rgba(4, 160, 25, 0.985);
+    border: 1px solid rgba(12, 248, 138, 0.5);
+    color: #ebf1f2;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+
+/* Thêm dòng này để chạy hiệu ứng */
+    animation: status-pulse 2s infinite; 
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+}
+
+@keyframes status-pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+    }
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    background-color: #10f009; /* Chấm trắng hoặc đỏ */
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.simulator-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem 2rem;
+}
+
+.hero-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative !important;
+    overflow: hidden; /* Đảm bảo không có gì tràn ra ngoài box */
+    
+}
+
+.hero-copy,
+.hero-note,
+.info-card,
+.table-section {
+    box-shadow: var(--card-shadow);
+}
+
+.hero-copy,
+
+/* Box riêng cho hướng dẫn nhanh */
+.hero-note {
+    background: rgba(255, 255, 255, 0.03); /* Nền mờ nhẹ */
+    padding: 1.5rem;             /* Khoảng cách đệm bên trong đều 4 cạnh */
+    border-radius: 12px;        /* Bo góc hiện đại */
+    border-left: 3px solid #38bdf8; /* Vạch màu xanh bên trái làm điểm nhấn */
+    margin-top: 1rem;           /* Khoảng cách với khối phía trên */
+    padding: 12px 20px; /* 12px cho trên-dưới, 20px cho trái-phải */
+    width: fit-content; /* Giúp khối co giãn vừa đủ nội dung */
+}
+
+
+
+/* Box riêng cho biểu đồ */
+.hero-chart {
+   background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border-right: 3px solid #38bdf8; /* Đổi thành vạch bên PHẢI để đối xứng */
+    margin-top: 1rem;
+    padding: 12px 20px;
+    min-width: 180px; /* Đảm bảo đủ chỗ cho biểu đồ */
+    
+     /* CĂN CHỈNH QUAN TRỌNG */
+    flex: 1;                 /* Để box chiếm không gian bên phải */
+    display: flex;           /* Kích hoạt Flexbox cho box này */
+    flex-direction: column;  /* Xếp thành phần theo cột (biểu đồ trên, nhãn dưới) */
+    justify-content: flex-end; /* ÉP TOÀN BỘ XUỐNG ĐÁY */
+    align-items: center;     /* CĂN GIỮA THEO CHIỀU NGANG */
+    min-height: 100px;       /* Đảm bảo có chiều cao để thấy độ thấp của biểu đồ */
+}
+
+
+
+/* 3. Định dạng khu vực biểu đồ bên phải */
+.live-chart-mini {
+    /* XÓA HẾT position: absolute, top, right, transform cũ */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Căn giữa các thanh bar và chữ */
+    width: 100%;
+}
+
+/* 4. Tạo hình các thanh Bar */
+.chart-bars {
+    display: flex;
+    align-items: flex-end; /* Cột mọc từ dưới lên */
+    gap: 20px;
+    height: 150px; /* Chiều cao tối đa của biểu đồ */
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: flex-end;   /* Đẩy xuống sát đáy */
+    flex: 1;                 /* Tự động chiếm hết khoảng trống bên phải */
+    padding-bottom: 1px;    /* Khoảng cách với đáy box */
+}
+
+.bar {
+    width: 8px;
+    height: 2px; /* Chiều cao mặc định */
+    background-color: #2ecc71; /* Màu xanh lá như ảnh ý tưởng */
+    border-radius: 4px 4px 0 0; /* Bo tròn đầu cột */
+    transition: height 0.3s ease; /* Hiệu ứng mượt khi đổi chiều cao */
+}
+
+/* 5. Định dạng chữ Real-Time-Live */
+.chart-label {
+    font-size: 10px;
+    color: #04fd0c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.eyebrow {
+    margin: 0 0 0.4rem;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.hero-copy h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1.25;
+}
+
+.hero-description,
+.hero-note p {
+    color: #fde68a;                    /* Màu vàng nhạt dễ đọc, không bị chói */
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    font-style: italic;                /* Tạo nét riêng so với văn bản thường */
+}
+
+.hero-note-label {
+    /* Giữ nguyên các dòng cũ của bạn */
+    display: inline-flex;
+    margin-bottom: 0.8rem;      /* Tăng nhẹ khoảng cách xuống dưới */
+    padding: 0.4rem 1rem;       /* Nới rộng chiều ngang nhãn */
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;             /* Dùng mã màu trực tiếp để rực rỡ hơn */
+    font-size: 0.72rem;         /* Nhỏ hơn một chút nhìn sẽ sang hơn */
+    font-weight: 800;
+    text-transform: uppercase;
+
+    /* --- BỔ SUNG MỚI --- */
+    letter-spacing: 0.08em;     /* Giãn chữ cho thoáng */
+    border: 1px solid rgba(56, 189, 248, 0.3); /* Viền mảnh cùng màu */
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.1); /* Hiệu ứng tỏa sáng nhẹ */
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-card {
+    background-color: var(--secondary-navy);
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+}
+
+.info-card.highlight {
+    background: linear-gradient(135deg, var(--secondary-navy) 0%, #1e3a8a 100%);
+}
+
+.card-icon {
+    
+    font-size: 1.8rem;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--accent-gold);
+    font-weight: 700;
+
+/* --- BỔ SUNG CÁC DÒNG TỐI ƯU DƯỚI ĐÂY --- */
+    padding: 0 15px;             /* Tạo khoảng cách an toàn cho chữ bên trong */
+    width: fit-content;          /* Giúp khung tự co giãn theo độ dài chữ */
+    border: 1px solid rgba(255, 223, 0, 0.3); /* Thêm đường viền mảnh màu vàng mờ */
+    text-transform: uppercase;   /* Viết hoa để nhìn mạnh mẽ, chuyên nghiệp hơn */
+    letter-spacing: 1px;         /* Giãn chữ một chút cho dễ đọc */
+    white-space: nowrap;         /* Đảm bảo chữ không bao giờ bị nhảy xuống dòng */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Tạo độ nổi (đổ bóng) nhẹ cho khung */
+}
+
+
+/* Dòng chữ "Công suất" */
+.card-data h3 {
+    font-size: 0.82rem;
+    color: #a0aec0;           /* Màu xám sáng hơn để dễ đọc */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;   /* Giãn khoảng cách chữ cho sang */
+    margin-bottom: 4px;       /* Khoảng cách với dòng dưới */
+    font-weight: 500;
+
+}
+
+.card-data p {
+    font-size: 0.9rem;        /* Giảm nhẹ để không bị thô */
+    font-weight: 600;         /* Độ dày vừa phải */
+    color: #ffffff;
+    line-height: 1.4;         /* Quan trọng: giúp các dòng không dính vào nhau */
+    margin: 0;
+    word-break: break-word;   /* Ngắt dòng thông minh */
+}
+
+
+/* Dòng chữ "Công suất thực tế"*/
+.data-label-small {
+    font-size: 0.8rem;
+    color: #a0aec0;           /* Màu xám sáng hơn để dễ đọc */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;   /* Giãn khoảng cách chữ cho sang */
+    margin-bottom: 4px;       /* Khoảng cách với dòng dưới */
+    font-weight: 500;
+}
+
+/* Container bao quanh số và đơn vị */
+.live-value-container {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+/* Định dạng con số nhảy - Dùng dấu # cho ID */
+#solar-value-live {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffb824; /* Màu vàng cam */
+    font-family: 'Courier New', monospace; /* Font này giúp số không bị rung khi nhảy */
+    min-width: 75px; /* Giữ khoảng cách cố định */
+    display: inline-block;
+}
+
+/* Định dạng đơn vị kWp */
+.live-value-container small {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+
+
+.table-section {
+    background-color: var(--secondary-navy);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;   /* Tăng khoảng cách đệm */
+    background: rgba(255, 255, 255, 0.03); /* Nền mờ nhẹ */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Đường kẻ phân cách bảng */
+    border-radius: 12px 12px 0 0; /* Bo góc phía trên */
+}
+
+.section-header h2 {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #A5F3FC;
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 72ch;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+   background: linear-gradient(135deg, #ffcc33 0%, #e6b800 100%);
+    color: #1a202c !important; /* Chữ đậm màu navy cho rõ */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 25px;
+    border-radius: 6px; /* Bo góc ít hơn nhìn sẽ cứng cáp, công nghệ hơn */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(230, 184, 0, 0.3); /* Hiệu ứng phát sáng nhẹ */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Nút TÍNH TOÁN - Tông màu Xanh Neon (Cyan) */
+.btn-primary {
+    background: linear-gradient(135deg, #00f2fe 0%, #00bcff 100%);
+    color: #001a2c !important; /* Chữ xanh đen đậm để nổi bật trên nền sáng */
+    border: none;
+    padding: 12px 12px;        /* Tăng padding trái/phải để nút dài ra cân đối */
+    border-radius: 6px;        /* Bo góc nhẹ kiểu công nghệ cứng cáp */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;       /* Giãn chữ cho chuyên nghiệp */
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); /* Quầng sáng xanh */
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+    filter: brightness(1.1);
+}
+/* Nút ĐẶT LẠI - Tông màu Xám Kính (Glassmorphism) */
+.btn-secondary {
+    background: linear-gradient(135deg, #00f2fe 0%, #00bcff 100%);
+    color: #001a2c !important; /* Chữ xanh đen đậm để nổi bật trên nền sáng */
+    border: none;
+    padding: 12px 12px;        /* Tăng padding trái/phải để nút dài ra cân đối */
+    border-radius: 6px;        /* Bo góc nhẹ kiểu công nghệ cứng cáp */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;       /* Giãn chữ cho chuyên nghiệp */
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); /* Quầng sáng xanh */
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+    filter: brightness(1.1);
+}
+
+.summary-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Chia 3 cột bằng nhau */
+    gap: 1.5rem; /* Khoảng cách giữa các ô */
+    padding: 1.5rem 0; /* Khoảng cách trên dưới cho cả cụm */
+    align-items: stretch; /* Ép các ô cao bằng nhau dù chữ dài hay ngắn */
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 3px solid #38bdf8; /* Vạch xanh công nghệ phía trên */
+    padding: 0.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Làm đẹp box chứa đường găng */
+#critical-path-list {
+    background: rgba(0, 0, 0, 0.2); /* Tạo lớp nền tối sâu hơn */
+    padding: 15px;
+    border-radius: 8px;
+    color: #f70606; /* Màu xanh neon cho toàn bộ chuỗi chữ */
+    font-family: 'Courier New', Courier, monospace; /* Font dạng code cho chuyên nghiệp */
+    line-height: 1.8;
+    font-size: 14px;
+    border: 1px dashed rgba(56, 189, 248, 0.3); /* Viền đứt nét bao quanh */
+    
+    /* Hiệu ứng đổ bóng nhẹ cho chữ */
+    text-shadow: 0 0 5px rgba(56, 189, 248, 0.5);
+    
+    /* Cho phép chữ xuống dòng mượt mà */
+    word-break: break-word;
+    display: block;
+}
+
+/* Thêm một icon hoặc chữ trang trí phía trước bằng CSS */
+#critical-path-list::before {
+    content: "🚩 CHUỖI CÔNG VIỆC:"; /* Thay chữ cũ bằng emoji và nội dung mới */
+    font-weight: bold;
+    color: #fff703; 
+    font-size: 11px;
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+
+#task-overview {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px dashed rgba(245, 158, 11, 0.3);
+    min-height: 100px; /* Chiều cao bằng với ô Đường găng */
+    
+    display: flex;
+    flex-direction: column; 
+    justify-content: flex-start; /* Đẩy nội dung lên trên cùng */
+    align-items: center;
+    position: relative;
+    animation: amberPulse 2s infinite ease-in-out;
+}
+
+/* Biến phần ::before thành tiêu đề phụ nằm ở góc trên */
+#task-overview::before {
+    content: "📉 STATUS:";
+    font-weight: bold;
+    color: #f59e0b;
+    font-size: 11px;
+    letter-spacing: 1px;
+    align-self: flex-start; /* Căn lề trái */
+    margin-bottom: 20px;    /* Tạo khoảng cách với con số bên dưới */
+    display: block;
+}
+
+/* Biến dòng chữ nội dung chính thành một "Button" nổi bật ở giữa */
+#task-overview {
+    color: transparent; /* Giấu chữ gốc đi để xử lý layer */
+}
+
+/* Tạo hiệu ứng nút nhấn cho phần nội dung chính */
+#task-overview {
+    color: #fa0000;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(156, 101, 5, 0.5);
+    /* Căn giữa con số trong không gian còn lại */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Thêm một lớp bọc giả lập hiệu ứng Button cho con số */
+/* Vì không sửa HTML nên ta dùng hiệu ứng trực tiếp lên khối chữ */
+#task-overview {
+    background-image: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.summary-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.summary-card h3 {
+    color: #00f2fe; /* Tông xanh Cyan công nghệ */
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Giãn chữ nhìn sẽ chuyên nghiệp hơn */
+    margin: 0;
+}
+
+.summary-card p {
+    color: #cbd5e0; /* Màu xám sáng, không dùng trắng tinh để tránh chói */
+    font-size: 0.95rem;
+    line-height: 1.6; /* Giãn dòng để chữ không bị dính lẹo */
+    margin: 0;
+    font-weight: 500;
+}
+
+.table-instructions,
+.table-footer-note {
+   display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    margin-top: 20px;
+    background: rgba(245, 158, 11, 0.05); /* Nền vàng hổ phách cực nhạt */
+    border: 1px dashed rgba(245, 158, 11, 0.3); /* Viền đứt nét tạo cảm giác kỹ thuật */
+    border-radius: 8px;
+}
+
+.table-footer-note {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.table-instructions p,
+.table-footer-note p {
+     margin: 0;
+    color: #fbbf24; /* Màu vàng hổ phách sáng */
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); /* Hiệu ứng phát sáng nhẹ */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Thêm biểu tượng cảnh báo tự động bằng CSS (tùy chọn) */
+.table-footer-note p::before {
+    content: "⚠️"; 
+    font-style: normal;
+    font-size: 14px;
+}
+
+/* Làm đẹp dòng chữ trong ô Thống kê công việc */
+#task-overview {
+    color: #f59e0b;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Làm đẹp Footer (Dòng cảnh báo dưới cùng) */
+#input-correction-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #ffd700; /* Màu vàng Gold */
+    font-size: 0.85rem;
+}
+
+/* Tự động thêm hiệu ứng cho các giá trị thay đổi trong footer */
+#input-correction-note::first-letter {
+    text-transform: uppercase;
+}
+
+/* Box chính cho Trạng thái tính toán */
+#simulation-feedback {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 100px; /* Bằng chiều cao 2 ô kia */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-family: 'Segoe UI', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Tiêu đề phụ nằm góc trái - Đồng bộ tuyệt đối với 2 ô kia */
+#simulation-feedback::before {
+    content: "🖥️ LOGS:";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5); /* Màu mờ mặc định */
+}
+
+/* Xử lý màu sắc theo từng trạng thái (data-state) */
+
+/* 1. Trạng thái INFO (Màu xanh Cyan công nghệ) */
+#simulation-feedback[data-state="info"] {
+    color: #38bdf8;
+    border: 1px dashed rgba(56, 189, 248, 0.3);
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+/* 2. Trạng thái SUCCESS (Màu xanh lá - Hoàn thành) */
+#simulation-feedback[data-state="success"] {
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    background: rgba(46, 204, 113, 0.05);
+    text-shadow: 0 0 15px rgba(46, 204, 113, 0.6);
+}
+
+/* 3. Trạng thái ERROR (Màu đỏ rực - Cảnh báo) */
+#simulation-feedback[data-state="error"] {
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    background: rgba(231, 76, 60, 0.05);
+    animation: shake 0.5s ease-in-out; /* Rung nhẹ khi có lỗi */
+}
+
+/* Hiệu ứng nội dung chính nổi bật giữa ô */
+#simulation-feedback {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Hiệu ứng rung khi lỗi cho sinh động */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/* --- PHONG CÁCH CYBER NODE CHO CỘT ID --- */
+#cpm-data-body td:first-child strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: auto;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(0, 0, 0, 0.3); /* Nền tối sâu */
+}
+
+/* Kiểu dành cho hàng THƯỜNG (Normal) - Xanh Cyan nhẹ nhàng */
+#cpm-data-body tr td:first-child strong {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    box-shadow: 0 0 5px rgba(56, 189, 248, 0.2);
+}
+
+/* Kiểu dành cho hàng GĂNG (Critical) - Đỏ Neon rực rỡ */
+#cpm-data-body tr.is-critical-row td:first-child strong {
+    border: 1.5px solid #ff4d4d;
+    color: #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+}
+
+/* Chỉnh sửa hover để hiện chữ đen trên nền sáng rực */
+#cpm-data-body tr:hover td:first-child strong {
+    transform: scale(1.15) rotate(5deg);
+    background: #fff !important;   /* Ép nền trắng hẳn khi hover */
+    color: #000 !important;        /* Ép chữ đen hoàn toàn để nổi bật trên nền trắng */
+    box-shadow: 0 0 20px #fff;     /* Đổ bóng trắng rực rỡ */
+    font-weight: 900;              /* Làm chữ cực đậm để rõ nét hơn */
+}
+
+/* Áp dụng cho các cột chỉ số ES, EF, LS, LF, SLACK (Cột 5 đến 9) */
+#cpm-data-body td:nth-child(n+5):nth-child(-n+9) {
+    font-family: 'Courier New', Courier, monospace; /* Font mặc định có sẵn giống số điện tử */
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #38bdf8; /* Màu xanh Cyan đặc trưng */
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.6); /* Tạo hiệu ứng đèn LED phát sáng */
+    letter-spacing: 1px;
+}
+
+/* Riêng hàng Găng thì các con số LED sẽ đổi sang màu đỏ rực */
+#cpm-data-body tr.is-critical-row td:nth-child(n+5):nth-child(-n+9) {
+    color: #ff4d4d;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+}
+
+/* 1. Bo góc và tạo hiệu ứng nổi cho toàn bộ bảng */
+.table-wrapper {
+    background: rgba(26, 34, 48, 0.5); /* Nền tối đồng bộ Dashboard */
+    border-radius: 16px;              /* Bo góc lớn cho hiện đại */
+    padding: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.1); /* Viền mờ màu Cyan */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(56, 189, 248, 0.05); /* Đổ bóng sâu và phát sáng nhẹ */
+    overflow: hidden;                 /* Đảm bảo nội dung không tràn khỏi góc bo */
+    margin-top: 20px;
+}
+
+/* 2. Hiệu ứng Zebra - Dòng kẻ xen kẽ cho đỡ mỏi mắt */
+#cpm-data-body tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02); /* Các hàng chẵn sẽ hơi sáng lên một chút */
+}
+
+/* 3. Làm đẹp phần Header của bảng */
+#cpm-table thead th {
+    background: rgba(56, 189, 248, 0.05); /* Nền nhẹ cho tiêu đề */
+    color: #f1c30b;                       /* Chữ tiêu đề màu xanh Cyan */
+    text-transform: uppercase;            /* Viết hoa cho chuyên nghiệp */
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 15px 10px;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.2);
+}
+
+/* 4. Hiệu ứng Hover tổng thể cho hàng */
+#cpm-data-body tr {
+    transition: background 0.3s ease;
+}
+
+#cpm-data-body tr:hover {
+    background: rgba(255, 255, 255, 0.05) !important; /* Sáng nhẹ cả hàng khi di chuột */
+}
+
+
+
+
+
+
+/* #region KHO HIỆU ỨNG TÊN CÔNG VIỆC (TỰ ĐỘNG) */
+
+/* CSS tự tìm cột thứ 2 (Tên công việc) để áp dụng mẫu Modern */
+#cpm-data-body td:nth-child(2) {
+    font-weight: 600;
+    color: #e2e8f0; 
+    text-align: left;
+    padding-left: 15px !important;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+/* Hiệu ứng khi di chuột vào hàng, tên công việc của hàng đó sẽ biến đổi */
+#cpm-data-body tr:hover td:nth-child(2) {
+    color: #38bdf8;
+    padding-left: 25px !important; /* Đẩy chữ sang phải tạo hiệu ứng động */
+}
+
+/* #endregion */
+
+/* --- CỘT 3: STYLE NHÃN NHỎ GỌN --- */
+#cpm-data-body td:nth-child(3) {
+    font-family: 'Consolas', monospace;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    /* Tạo hiệu ứng như một dải băng nhỏ */
+    background: linear-gradient(90deg, rgba(56,189,248,0.1) 0%, transparent 100%);
+    padding: 5px 10px !important;
+    border-radius: 4px;
+    width: fit-content; /* Chỉ rộng bằng chữ */
+    margin: 0 auto;     /* Căn giữa ô */
+}
+
+#cpm-data-body tr:hover td:nth-child(3) {
+    background: linear-gradient(90deg, rgba(56,189,248,0.2) 0%, transparent 100%);
+    color: #fff;
+}
+
+/* 1. XÓA BỎ NỀN ĐỎ MỜ (Quan trọng nhất) */
+#cpm-data-body tr.is-critical-row {
+    background: transparent !important; /* Xóa nền của hàng */
+}
+
+#cpm-data-body tr.is-critical-row td {
+    background: transparent !important; /* Xóa nền của từng ô */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Giữ đường kẻ ngang mờ cho đẹp */
+}
+
+/* 2. GIỮ LẠI VÀ LÀM ĐẸP VÒNG ĐỎ Ở CỘT ID */
+#cpm-data-body tr.is-critical-row td:first-child strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ff4d4d; /* Vòng đỏ */
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1); /* Nền trong vòng tròn nhẹ thôi */
+    margin: auto;
+}
+
+/* 3. LÀM SÁNG CHỮ ĐỂ PHÂN BIỆT (Thay vì dùng nền đỏ) */
+#cpm-data-body tr.is-critical-row td {
+    color: #ff9f9f !important; /* Chữ hồng nhạt sang trọng */
+}
+
+/* 4. HIỆU ỨNG KHI RÊ CHUỘT (Chỉ sáng nhẹ hàng lên) */
+#cpm-data-body tr.is-critical-row:hover {
+    background: rgba(255, 77, 77, 0.05) !important;
+}
+
+
+
+
+
+
+
+th {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--accent-gold);
+    padding: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.task-name-cell {
+    text-align: left;
+    min-width: 220px;
+}
+
+.task-title {
+    display: block;
+    font-weight: 600;
+}
+
+.dependency-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-white);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge.critical {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--critical-red);
+    border: 1px solid var(--critical-red);
+}
+
+.badge.normal {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--normal-blue);
+    border: 1px solid var(--normal-blue);
+}
+
+tr.is-critical-row {
+    background-color: rgba(239, 68, 68, 0.05);
+}
+
+.duration-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: white;
+    width: 74px;
+    padding: 0.45rem 0.35rem;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.duration-input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+}
+
+.duration-input.input-corrected {
+    border-color: #f87171;
+    background: rgba(127, 29, 29, 0.35);
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+.pert-input {
+    width: 50px;
+    padding: 3px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .logo-container {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .project-title {
+        margin-left: 0;
+        font-size: 1.45rem;
+    }
+
+    .simulator-container {
+        margin-top: 1.25rem;
+    }
+
+    .hero-panel,
+    .dashboard-grid,
+    .summary-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0) 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2); /* Đường kẻ xanh cyan mờ */
+    margin-bottom: 30px;
+    }
+
+    .button-group {
+        justify-content: stretch;
+    }
+
+    .button-group button {
+        flex: 1 1 auto;
+    }
+
+    #cpm-table {
+        min-width: 980px;
+    }
+  
+    th,
+    td {
+        padding: 0.8rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .table-instructions,
+    .table-footer-note {
+        flex-direction: column;
+    }
+}
+/* 3. Đưa hiệu ứng gõ chữ ra chính giữa tuyệt đối */
+.header-center-typing {
+    position: relative !important; /* Bỏ absolute để chữ có không gian tự xuống dòng */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap; /* Không cho chữ xuống dòng */
+}
+
+#typing {
+    color: #00ff91; /* Màu xanh lá năng lượng, đồng bộ với nút LIVE */
+    font-weight: 500;
+    font-size: 1.5rem !important; /* GIẢM CỠ CHỮ
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 184, 36, 0.3); /* Tạo hiệu ứng phát sáng nhẹ */
+    
+}
+
+/* 4. Hiệu ứng con trỏ nhấp nháy cho chữ gõ */
+#typing::after {
+    content: '...';
+    animation: blink 0.5s infinite;
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Dòng trên: Quản lý Tiến độ... */
+.project-title {
+    margin: 0; /* Bắt buộc để không bị đẩy ra xa */
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+/* Dòng dưới: Hệ thống Mô phỏng... */
+.project-subtitle {
+    margin: 0; /* Bắt buộc */
+    font-size: 0.85rem;
+    color: #bdc3c7;
+    line-height: 1.2;
+    font-weight: 600; /* Làm nét chữ thanh mảnh hơn */
+    letter-spacing: 0.5px; /* Thêm chút khoảng cách giữa các chữ cho thoáng */
+}
+
+/* Thêm đơn vị cho hàng tiêu đề (Thead) */
+
+/* Làm nổi bật đơn vị trong hàng tiêu đề */
+
+/* Công thức chung cho tất cả đơn vị ở tiêu đề */
+#cpm-table thead th:nth-child(n+4):nth-child(-n+9)::after {
+    font-size: 10px;
+    font-weight: 600;
+    font-style: italic; /* Nghiêng nhẹ cho chuyên nghiệp */
+    color: #38bdf8;      /* Màu xanh Cyan rực rỡ */
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 5px rgba(56, 189, 248, 0.5); /* Hiệu ứng phát sáng nhẹ */
+    text-transform: none; /* Giữ nguyên chữ thường để phân biệt với tiêu đề in hoa */
+}
+
+/* Nội dung đơn vị cụ thể cho từng cột */
+#cpm-table thead th:nth-child(4)::after {
+    content: " ( Week )"; /* Đưa vào ngoặc vuông nhìn rất "tech" */
+}
+
+#cpm-table thead th:nth-child(n+5):nth-child(-n+8)::after {
+    content: "( Week )";
+}
+
+#cpm-table thead th:nth-child(9)::after {
+    content: "( Week )";
+}
+

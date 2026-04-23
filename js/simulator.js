@@ -1,157 +1,209 @@
-// ===== DEBUG: KIỂM TRA JS ĐÃ LOAD CHƯA =====
-console.log("JS LOADED");
+import CPMEngine from './cpm-logic.js';
+import {
+  PROJECT_METADATA,
+  DEFAULT_TASKS,
+  cloneTasks,
+  sanitizeDurationInput,
+} from './data-processor.js';
 
-// ===== HÀM LOAD DỮ LIỆU JSON =====
-async function loadData() {
-  // fetch file JSON từ thư mục assets
-  const res = await fetch("./assets/data/crash-data.json");
+const state = {
+  tasks: cloneTasks(DEFAULT_TASKS),
+  lastCorrections: [],
+};
 
-  // chuyển dữ liệu sang dạng JSON
-  const data = await res.json();
-
-  return data;
+function getTaskName(taskId) {
+  return state.tasks.find((task) => task.id === taskId)?.name || taskId;
 }
 
-// ===== HÀM TÍNH TOÁN CRASHING =====
-function simulateCrash(tasks, weeksToReduce) {
+function getTaskPredecessors(task) {
+  if (!task?.predecessors?.length) {
+    return 'Khởi đầu';
+  }
 
-  let remaining = weeksToReduce; // số tuần còn cần rút
-  let totalCost = 0;             // tổng chi phí tăng
-  let plan = [];                 // danh sách task bị crash
+  return task.predecessors.join(', ');
+}
 
-  // ===== LỌC TASK TRÊN CRITICAL PATH =====
-  let candidates = tasks
-    .filter(t => t.isCritical && t.maxCrash > 0)   // chỉ lấy task có thể crash
-    .sort((a, b) => a.costPerWeek - b.costPerWeek); // ưu tiên cost thấp
+function syncTasksFromUI() {
+  const corrections = [];
 
-  // ===== THUẬT TOÁN CRASH =====
-  for (let task of candidates) {
+  document.querySelectorAll('.duration-input').forEach((input) => {
+    const task = state.tasks.find((item) => item.id === input.dataset.id);
 
-    if (remaining <= 0) break; // nếu đã đủ tuần thì dừng
+    if (!task) {
+      return;
+    }
 
-    // số tuần có thể crash ở task này
-    let crashWeeks = Math.min(task.maxCrash, remaining);
+    const rawValue = input.value;
+    const duration = sanitizeDurationInput(rawValue);
 
-    if (crashWeeks > 0) {
-
-      // lưu kế hoạch crash
-      plan.push({
-        task: task.task,
-        reduced: crashWeeks,
-        cost: crashWeeks * task.costPerWeek
+    if (`${duration}` !== rawValue.trim()) {
+      corrections.push({
+        taskId: task.id,
+        previousValue: rawValue,
+        nextValue: duration,
       });
-
-      // cộng chi phí
-      totalCost += crashWeeks * task.costPerWeek;
-
-      // giảm số tuần còn lại cần rút
-      remaining -= crashWeeks;
     }
-  }
 
-  // ===== KẾT QUẢ TRẢ VỀ =====
-  return {
-    totalReduced: weeksToReduce - remaining,
-    totalCost: totalCost,
-    plan: plan
-  };
+    task.duration = duration;
+    input.value = duration;
+    input.classList.toggle('input-corrected', `${duration}` !== rawValue.trim());
+  });
+
+  state.lastCorrections = corrections;
 }
 
+function renderSummary(result) {
+  document.getElementById('project-name').textContent = PROJECT_METADATA.name;
+  document.getElementById('project-capacity').textContent = PROJECT_METADATA.capacity;
+  document.getElementById('project-duration').textContent = `${result.projectDuration} tuần`;
 
-// ===== TEST (CHỈ DÙNG ĐỂ DEBUG) =====
-loadData().then(data => {
-  console.log("DATA:", data);
+  const criticalPathText = result.criticalPath
+    .map((taskId) => `${taskId} - ${getTaskName(taskId)}`)
+    .join(' -> ');
 
-  const result = simulateCrash(data.tasks, 2);
+  document.getElementById('critical-path-list').textContent = criticalPathText || 'Chua co du lieu';
+  document.getElementById('task-overview').textContent = `${result.criticalPath.length} critical / ${result.tasks.length} task`;
+  updateCorrectionNote();
+}
 
-  console.log("RESULT:", result);
-});
+function renderTable(calculatedTasks) {
+  const tableBody = document.getElementById('cpm-data-body');
 
-
-// ===== XỬ LÝ SLIDER (PHẦN GIAO DIỆN) =====
-document.getElementById("weeks").addEventListener("input", async (e) => {
-
-  // lấy giá trị slider
-  const weeks = parseInt(e.target.value);
-
-  // hiển thị số tuần lên UI
-  document.getElementById("weeksValue").innerText = weeks;
-
-  // load dữ liệu
-  const data = await loadData();
-  drawChart(data);
-  // tính toán crash
-  const result = simulateCrash(data.tasks, weeks);
-
-  // tính thời gian dự án mới
-  const newDuration = data.project.normalDuration - result.totalReduced;
-
-  // ===== UPDATE DASHBOARD =====
-document.getElementById("reduced").innerText = result.totalReduced + " tuần";
-document.getElementById("duration").innerText = newDuration + " tuần";
-document.getElementById("cost").innerText =
-  (result.totalCost / 1000).toLocaleString() + " triệu VNĐ";
-
-/// ===== LIST TASK =====
-let html = "<ul>";
-
-result.plan.forEach(p => {
-  html += `
-    <li>
-      Task ${p.task}: -${p.reduced} tuần 
-      (${p.cost.toLocaleString()} triệu VNĐ)
-    </li>
-  `;
-});
-
-html += "</ul>";
-
-// ===== RENDER =====
-document.getElementById("resultBox").innerHTML = html;
-  // đưa HTML vào web
-  document.getElementById("resultBox").innerHTML = html;
-
-  // debug
-  console.log("UI UPDATED", result);
-});
-let chart; // biến global
-
-function drawChart(data) {
-
-  let labels = [];
-  let costs = [];
-
-  // tạo dữ liệu từ 0 → 5 tuần
-  for (let i = 0; i <= 5; i++) {
-    const result = simulateCrash(data.tasks, i);
-    labels.push(i);
-    costs.push((result.totalCost/1000));
+  if (!tableBody) {
+    return;
   }
 
-  const ctx = document.getElementById("myChart").getContext("2d");
+  tableBody.innerHTML = '';
 
-  // nếu chart đã tồn tại thì xóa
-  if (chart) {
-    chart.destroy();
-  }
+  calculatedTasks.forEach((task) => {
+    const originalTask = state.tasks.find((item) => item.id === task.id);
+    const row = document.createElement('tr');
+    const isCritical = task.Slack === 0;
 
-  chart = new Chart(ctx, {
-    type: "line",
-    data: {
-      labels: labels,
-      datasets: [{
-        label: "Chi phí vs Số tuần rút",
-        data: costs,
-        tension: 0.3
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          display: true
-        }
-      }
+    if (isCritical) {
+      row.classList.add('is-critical-row');
     }
+
+    row.innerHTML = `
+      <td><strong>${task.id}</strong></td>
+      <td class="task-name-cell">
+        <span class="task-title">${originalTask?.name || 'N/A'}</span>
+      </td>
+      <td>
+        <span class="dependency-badge">${getTaskPredecessors(originalTask)}</span>
+      </td>
+      <td>
+        <input
+          type="number"
+          min="1"
+          step="1"
+          class="duration-input"
+          value="${originalTask?.duration ?? 1}"
+          data-id="${task.id}"
+          aria-label="Thoi gian task ${task.id}"
+        >
+      </td>
+      <td>${task.ES}</td>
+      <td>${task.EF}</td>
+      <td>${task.LS}</td>
+      <td>${task.LF}</td>
+      <td>${task.Slack}</td>
+      <td>
+        <span class="badge ${isCritical ? 'critical' : 'normal'}">
+          ${isCritical ? 'CRITICAL' : 'Normal'}
+        </span>
+      </td>
+    `;
+
+    tableBody.appendChild(row);
   });
 }
+
+function setFeedback(message, type = 'info') {
+  const feedbackElement = document.getElementById('simulation-feedback');
+
+  if (!feedbackElement) {
+    return;
+  }
+
+  feedbackElement.textContent = message;
+  feedbackElement.dataset.state = type;
+}
+
+function updateCorrectionNote() {
+  const correctionElement = document.getElementById('input-correction-note');
+
+  if (!correctionElement) {
+    return;
+  }
+
+  if (!state.lastCorrections.length) {
+    correctionElement.textContent = 'Hệ thống đang chờ nhập liệu mới...';
+    return;
+  }
+
+  const correctionSummary = state.lastCorrections
+    .map((item) => `${item.taskId}: "${item.previousValue || 'rong'}" -> ${item.nextValue}`)
+    .join(' | ');
+
+  correctionElement.textContent = `Da chuan hoa ${state.lastCorrections.length} input: ${correctionSummary}`;
+}
+
+function bindDurationFieldEvents() {
+  document.querySelectorAll('.duration-input').forEach((input) => {
+    input.addEventListener('blur', () => {
+      const normalized = sanitizeDurationInput(input.value);
+      const wasChanged = `${normalized}` !== input.value.trim();
+
+      input.value = normalized;
+      input.classList.toggle('input-corrected', wasChanged);
+    });
+  });
+}
+
+function calculateAndRender({ readFromUI = true } = {}) {
+  try {
+    if (readFromUI) {
+      syncTasksFromUI();
+    }
+
+    const engine = new CPMEngine({ tasks: cloneTasks(state.tasks) });
+    const result = engine.run();
+
+    renderSummary(result);
+    renderTable(result.tasks);
+    bindDurationFieldEvents();
+
+    if (state.lastCorrections.length) {
+      setFeedback('CPM da tinh toan thanh cong. Mot so gia tri duration da duoc chuan hoa ve so nguyen duong.', 'success');
+    } else {
+      setFeedback('CPM-AON DONE!', 'success');
+    }
+  } catch (error) {
+    console.error('Loi thuc thi CPM:', error);
+    setFeedback(`Loi: ${error.message}`, 'error');
+  }
+}
+
+function resetData() {
+  const shouldReset = window.confirm('Xac nhan dua du lieu ve trang thai ban dau?');
+
+  if (!shouldReset) {
+    return;
+  }
+
+  state.tasks = cloneTasks(DEFAULT_TASKS);
+  state.lastCorrections = [];
+  calculateAndRender({ readFromUI: false });
+  setFeedback('Đã khôi phục dữ liệu mẫu cho mô phỏng CPM-AON.', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  calculateAndRender({ readFromUI: false });
+
+  document.getElementById('btn-calculate')?.addEventListener('click', () => {
+    calculateAndRender({ readFromUI: true });
+  });
+
+  document.getElementById('btn-reset')?.addEventListener('click', resetData);
+});

@@ -1,0 +1,17 @@
+:root {
+    /* Color Palette - Modern Solar Theme */
+    --primary-navy: #0f172a;
+    --secondary-navy: #1e293b;
+    --accent-gold: #fbbf24;
+    --accent-gold-hover: #f59e0b;
+    --text-white: #f8fafc;
+    --text-muted: #94a3b8;
+    --critical-red: #ef4444;
+    --normal-blue: #38bdf8;
+    --bg-body: #020617;
+    
+    /* Layout */
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}

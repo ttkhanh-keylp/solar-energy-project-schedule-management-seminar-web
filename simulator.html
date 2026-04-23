@@ -3,55 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Tiến độ Dự án Solar</title>
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/components.css">
+    <title>Quản lý Tiến độ Dự án Năng lượng Mặt trời</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/components.css">
 </head>
 <body>
-    <nav>
-        <a href="index.html">Trang chủ</a>
-        <a href="simulator.html">Mô phỏng</a>
-        <a href="library.html">Thư viện</a>
-        <a href="ai-lab.html">AI Lab</a>
-    </nav>
+    <header class="main-header">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="./assets/images/LogoCTUT.png" alt="Logo CTUT" class="project-logo">
+                <span class="divider"></span>
 
-    <main id="content">
-    <h1>Trung tâm Điều hành & Dự báo Tiến độ Solar</h1>
 
-    <!-- SLIDER -->
-    <div class="control-box">
-        <label>Rút ngắn tiến độ (tuần):</label>
-        <input type="range" id="weeks" min="0" max="5" value="0">
-        <span id="weeksValue">0</span>
+                <!-- Nhóm tiêu đề quản lý -->
+            <div class="title-group">
+                <h1 class="project-title">Quản lý Tiến độ Dự án Năng lượng Mặt trời</h1>
+                <p class="project-subtitle">Hệ thống Mô phỏng & Trực quan hóa Tiến độ</p>
+            </div>
+
+
+       <!-- Dán đoạn Badge mới vào đây thay cho thẻ p cũ -->
+         <!-- Cụm giữa: Chữ gõ tự động -->
+        <div class="header-center-typing">
+            <span id="typing"></span>
+        </div>
+
+        </div>
+            <div class="header-status">
+                <span class="dot"></span>
+                <span class="status-badge">CPM-AON LIVE</span>  
+            </div>
+        </div>
+
+
+    </header>
+
+    <main class="simulator-container">
+       
+        <section class="dashboard-grid">
+            
+            <div class="info-card">
+                <div class="card-icon">📊 Dự án</div>
+                <div class="card-data">
+                    <h3>Tên dự án</h3>
+                    <p id="project-name">Seminar Web</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">⚡Công suất</div>
+                <div class="card-data">
+                    <h3>Công suất</h3>
+                    <p id="project-capacity">---</p>
+                    
+                    <!-- Dòng tiêu đề phụ mới thêm vào -->
+                    <span class="data-label-small">Công suất thực</span>
+
+                    <div class="live-value-container"></div>
+                    <span id="solar-value-live">200.00</span> 
+                    <small>kWp</small>
+                </div>
+            </div>
+
+            <div class="info-card highlight">
+                <div class="card-icon">⏱️ Thời gian</div>
+                <div class="card-data">
+                    <h3>Tổng thời gian</h3>
+                    <p id="project-duration">0 tuần</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="table-section">
+            <div class="section-header">
+                <div>
+                    <h2>Danh sách công việc và tiến độ dự án dựa trên CPM-AON</h2>
+                </div>
+
+                <div class="control-box">
+                    <div class="button-group">
+                        <button id="btn-calculate" class="btn-primary">💻 Tính toán</button>
+                        <button id="btn-reset" class="btn-secondary">🔄 Đặt lại</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-panel">
+
+                <div class="summary-card">
+                    <h3>📌 Đường găng</h3>
+                    <p id="critical-path-list">Đang khởi tạo...</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>🧠 Thống kê công việc</h3>
+                    <p id="task-overview">Đang khởi tạo...</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>💎 Trạng thái tính toán</h3>
+                    <p id="simulation-feedback" data-state="info">Sẵn sàng tính toán CPM.</p>
+                </div>
+            </div>
+
+<!-- Container bao quanh toàn bộ phần thông tin phía trên bảng -->
+<div class="top-content-wrapper" style="display: flex; flex-direction: column; gap: 20px;">
+
+    <!-- 1. Biểu đồ Gantt nằm trên cùng -->
+    <section class="chart-section" style="background: #1a1d2d; padding: 20px; border-radius: 10px; border: 1px solid #30363d;">
+        <h2 style="margin-top: 0; color: #fff; font-size: 1.1rem;">Biểu đồ Gantt</h2>
+        <div class="chart-container" style="overflow-x: auto;"> <!-- Thêm cuộn ngang nếu biểu đồ quá dài -->
+            <div class="mermaid" id="gantt-chart">
+                gantt
+                dateFormat  YYYY-MM-DD
+                axisFormat  %d/%m
+                section Lộ trình
+                A :a1, 2023-10-01, 1d
+                C :after a1, 2d
+                E :after a1, 5d
+            </div>
+        </div>
+    </section>
+
+    <section class="hero-panel">
+         <!-- Box 1: Hướng dẫn nhanh -->
+            <div class="hero-note">
+        <div class="note-text-group">
+            <span class="hero-note-label">Hướng dẫn nhanh</span>
+            <p>Thay đổi giá trị trong cột THỜI GIAN và nhấn Tính toán để mô phỏng CMP-AON!!!</p>
+            </div>
+        </div> <!-- THÊM THẺ ĐÓNG NÀY ĐỂ KẾT THÚC BOX 1 -->
+
+                <!-- Box 2: Box biểu đồ mới nằm riêng biệt hoàn toàn -->
+    <div class="hero-chart">
+        <div class="live-chart-mini">
+            <div class="chart-bars">
+                <div class="bar"></div> <!-- Một dòng này là 1 thanh bar -->
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <span class="chart-label">Real-Time-Live</span>
+        </div>
     </div>
+</section>
 
-    <!-- DASHBOARD CARDS -->
-    <div class="dashboard">
-        <div class="card">
-            <h3>Rút ngắn</h3>
-            <p id="reduced">0 tuần</p>
-        </div>
 
-        <div class="card">
-            <h3>Thời gian mới</h3>
-            <p id="duration">0 tuần</p>
-        </div>
+    </section>
+            <div class="table-wrapper">
+                <table id="cpm-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên công việc</th>
+                            <th>Công việc tiền nhiệm</th>
+                            <th title="Thời gian thực hiện công việc">Thời gian</th>
+                            <th>ES</th>
+                            <th>EF</th>
+                            <th>LS</th>
+                            <th>LF</th>
+                            <th>Slack</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cpm-data-body"></tbody>
+                </table>
+            </div>
 
-        <div class="card">
-            <h3>Chi phí tăng</h3>
-            <p id="cost">0 triệu VNĐ</p>
-        </div>
-    </div>
+            <div class="table-footer-note">
+                <p id="input-correction-note">Chưa có giá trị nào cần chuẩn hóa.</p>
+            </div>
+        </section>
 
-    <!-- RESULT LIST -->
-    <div id="resultBox"></div>
 
-    <!-- CHART -->
-    <canvas id="myChart" height="100"></canvas>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="js/simulator.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        gantt: {
+            useWidth: 1000, // Cố định chiều rộng để không bị tràn
+            barHeight: 20,   // Làm thanh công việc mỏng lại
+            fontSize: 12,    // Chỉnh cỡ chữ nhỏ lại
+            sectionFontSize: 14, // Chữ tiêu đề section rõ hơn
+            gridLineStartPadding: 50
+        },
+        theme: 'dark' // Sử dụng theme tối cho hợp với web của bạn
+    });
+</script>
+
+
+
+<script>
+    const textElement = document.getElementById('typing');
+    const phrases = [
+    "Tối ưu hóa mọi nguồn lực!",
+    "Quản lý tốt những biến động!",
+    "Năng lượng xanh bền vững!"
+];
+
+    let i = 0, j = 0, isDeleting = false;
+
+    function type() {
+        const currentPhrase = phrases[i];
+        // Chỉ lấy chuỗi chữ, không cộng thêm '|' ở đây vì ta đã dùng CSS ::after rồi
+        textElement.innerHTML = isDeleting 
+            ? currentPhrase.substring(0, j--) 
+            : currentPhrase.substring(0, j++);
+        
+        if (!isDeleting && j === currentPhrase.length + 1) { 
+            isDeleting = true; 
+            setTimeout(type, 2000); 
+        } else if (isDeleting && j === 0) { 
+            isDeleting = false; 
+            i = (i + 1) % phrases.length; 
+            setTimeout(type, 500); 
+        } else { 
+            setTimeout(type, isDeleting ? 50 : 150); 
+        }
+    }
+    
+    // Khởi chạy hàm
+    document.addEventListener('DOMContentLoaded', type);
+
+
+
+
+
+ /**
+ * Hàm giả lập cập nhật Công suất thực tế
+ * Tần suất: 0.8 giây/lần
+ */
+function simulateSolarInput() {
+    const solarElement = document.getElementById('solar-value-live');
+    
+    if (solarElement) {
+        // Tạo số ngẫu nhiên dao động từ 197.00 đến 200.00 kWp
+        // (Bạn có thể chỉnh lại mức min/max này tùy ý)
+        const min = 186.00;
+        const max = 200.00;
+        const randomValue = (Math.random() * (max - min) + min).toFixed(2);
+        
+        // Cập nhật giá trị lên màn hình
+        solarElement.innerText = randomValue;
+    }
+}
+
+// Bắt đầu chạy hiệu ứng ngay khi trang web tải xong
+document.addEventListener('DOMContentLoaded', () => {
+    setInterval(simulateSolarInput, 800);
+});
+   
+// Hàm tạo hiệu ứng nhảy cho biểu đồ Real-time
+function simulateLiveChart() {
+    const bars = document.querySelectorAll('.hero-chart .bar');
+    
+    bars.forEach(bar => {
+        // Tạo chiều cao ngẫu nhiên từ 5px đến 60px
+        const randomHeight = Math.floor(Math.random() * 60) + 5;
+        bar.style.height = `${randomHeight}px`;
+    });
+}
+
+// Chạy hàm mỗi 300ms (0.3 giây) để tạo sự sinh động
+setInterval(simulateLiveChart, 300);
+
+
+
+
+
+
+
+</script>
+
+
+<script type="module" src="js/simulator.js"></script>
 </body>
 </html>
+
+
+

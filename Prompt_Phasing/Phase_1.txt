@@ -1,0 +1,142 @@
+Prompt 1:
+
+Tôi đang làm dự án web quản lý tiến độ dự án điện mặt trời 200kWp.
+
+Hãy đọc và tuân thủ các nguyên tắc sau:
+
+1. PROJECT_CONTEXT.md → hiểu kiến trúc hệ thống
+2. DATA_SCHEMA.md → dữ liệu chuẩn
+3. SKILLSET.md → logic CPM, PERT, Crashing
+4. PROJECT_LOGBOOK.md → trạng thái hiện tại
+
+Vai trò của bạn:
+- Fullstack Developer
+- Chuyên gia CPM/PERT
+
+Quy tắc:
+- Không viết code ngay
+- Luôn đề xuất giải pháp trước
+- Chờ tôi xác nhận "ĐÚNG"
+
+Xác nhận bạn đã hiểu project và cho tôi biết bước tiếp theo cần làm.
+
+Prompt 2:
+
+Chưa code vội.
+
+Hãy làm đúng theo SKILLSET.md.
+
+Bước hiện tại:
+👉 Chỉ thiết kế CPM Engine.
+
+Yêu cầu:
+1. Định nghĩa class CPMEngine
+2. Các method cần có (tên + chức năng)
+3. Input (format JSON từ DATA_SCHEMA)
+4. Output (ES, EF, LS, LF, Slack, Critical Path)
+5. Flow xử lý từng bước:
+   - Topological Sort
+   - Forward Pass
+   - Backward Pass
+
+Không viết code.
+Không đề cập UI.
+
+Prompt 3:
+
+Thiết kế tốt, nhưng cần chỉnh 2 điểm:
+
+1. Không dùng ví dụ 4 task nữa  
+→ Phải dùng đầy đủ dataset A–H từ DATA_SCHEMA.md
+
+2. Định nghĩa rõ output cuối cùng của CPMEngine:
+- Danh sách task đã tính (ES, EF, LS, LF, Slack)
+- Critical Path
+- Project Duration
+
+Hãy cập nhật lại thiết kế (không viết code).
+
+
+
+Prompt 4:
+
+
+ĐÚNG.
+
+Dựa trên thiết kế vừa thống nhất, hãy viết code cho file cpm-logic.js.
+
+Yêu cầu:
+1. Viết class CPMEngine (ES6)
+2. Tách rõ các method:
+   - validateData
+   - topologicalSort
+   - forwardPass
+   - backwardPass
+   - calculateSlack
+   - findCriticalPath
+3. Input lấy từ DATA_SCHEMA (không hardcode)
+4. Output đúng structure đã định nghĩa
+5. Có comment tiếng Việt giải thích từng bước
+6. Xử lý edge cases:
+   - circular dependency
+   - dữ liệu thiếu
+
+Prompt 5:
+
+Code tốt, nhưng cần cải thiện:
+
+1. Critical Path hiện tại chỉ là tập hợp node, chưa phải đường đi
+→ Hãy sửa để trả về path đúng theo dependency
+
+2. Thêm method run() để execute toàn bộ pipeline
+
+3. validateData cần kiểm tra thêm:
+- duration > 0
+- duplicate task ID
+
+4. Tối ưu backwardPass bằng cách tạo successor map
+
+Yêu cầu:
+- Chỉ sửa code hiện tại
+- Không viết lại toàn bộ
+- Giữ structure class CPMEngine
+
+
+Prompt 6:
+
+Code gần hoàn chỉnh, cần sửa 3 điểm:
+
+1. run() phải return kết quả:
+   return this.getResults()
+
+2. Sửa logic critical path:
+   - Không chỉ check Slack = 0
+   - Phải thêm điều kiện:
+     EF(predecessor) === ES(current)
+
+3. Reset projectDuration trước khi tính
+
+Yêu cầu:
+- Chỉ sửa đúng các điểm trên
+- Không thay đổi structure class
+
+
+Prompt 7:
+
+
+Code hiện tại đã đúng logic.
+
+Cần cải thiện độ an toàn và khả năng reuse:
+
+Trong method run():
+
+Reset this.results = new Map() trước khi tính
+Trong findCriticalPath():
+
+Kiểm tra task tồn tại trước khi truy cập predecessors
+Tránh lỗi nếu dữ liệu không hợp lệ
+Yêu cầu:
+
+Chỉ sửa đúng 2 điểm trên
+Không thay đổi logic hiện tại
+Không viết lại toàn bộ code

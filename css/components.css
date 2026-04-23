@@ -1,35 +1,87 @@
-/* CONTROL BOX */
-.control-box {
-  margin: 20px 0;
-  padding: 15px;
-  background: #f5f7fa;
-  border-radius: 10px;
+/* =========================================================
+   COMPONENTS - BADGES, CARDS & RESPONSIVE
+========================================================= */
+
+/* 1. Badge Trạng thái */
+.badge {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    letter-spacing: 0.5px;
 }
 
-/* DASHBOARD GRID */
-.dashboard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin: 20px 0;
+.badge.critical {
+    background-color: var(--critical-badge-bg, rgba(239, 68, 68, 0.2));
+    color: var(--critical-badge-text, #f87171);
+    border: 1px solid var(--border-critical, #ef4444);
 }
 
-/* CARD */
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  text-align: center;
+.badge.normal {
+    background-color: var(--normal-badge-bg, rgba(34, 197, 94, 0.2));
+    color: var(--normal-badge-text, #4ade80);
+    border: 1px solid var(--normal-badge-text, #4ade80);
 }
 
-.card h3 {
-  font-size: 16px;
-  color: #555;
+/* 2. Hiệu ứng Row Critical */
+.is-critical-row {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+    transition: var(--transition, all 0.3s);
 }
 
-.card p {
-  font-size: 22px;
-  font-weight: bold;
-  color: #004a99;
+.is-critical-row:hover {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+/* 3. Tối ưu Mobile (Responsive) */
+@media screen and (max-width: 768px) {
+    /* Header xếp dọc */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+    }
+
+    /* Logo căn giữa */
+    .logo-container {
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .project-logo {
+        height: 40px; /* Nhỏ lại trên mobile */
+    }
+
+    /* Grid cards xếp 1 cột */
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        padding: 0 10px;
+    }
+
+    /* QUAN TRỌNG: Xử lý bảng tràn màn hình */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto; /* Cho phép cuộn ngang */
+        -webkit-overflow-scrolling: touch;
+        border-radius: 8px;
+    }
+
+    #cpm-table {
+        min-width: 700px; /* Ép bảng không bị bóp nghẹt */
+    }
+
+    /* Điều chỉnh font chữ bảng nhỏ lại */
+    th, td {
+        padding: 10px 5px !important;
+        font-size: 0.8rem;
+    }
+
+    /* Dashboard header */
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px;
+    }
 }

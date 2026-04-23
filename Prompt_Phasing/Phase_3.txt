@@ -1,0 +1,1 @@
+*"Hãy bắt đầu bằng việc kiểm tra tính nhất quán giữa dữ liệu trong `DATA_SCHEMA.md` và biến `INITIAL_TASKS` trong `simulator.js` để đảm bảo hệ thống luôn sử dụng dữ liệu chuẩn của dự án Solar 200.00 kWp."*

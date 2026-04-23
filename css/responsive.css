@@ -47,4 +47,35 @@
         max-width: 100% !important;
         height: auto !important;
     }
+
+    /* Responsive Design */
+    .header-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-cards {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    table th, table td {
+        padding: 8px;
+    }
+
+    /* Responsive Adjustments */
+    #dashboard {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .critical-path-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
 }

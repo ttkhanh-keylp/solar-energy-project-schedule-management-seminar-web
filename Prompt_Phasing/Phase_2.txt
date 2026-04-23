@@ -1,0 +1,100 @@
+Prompt 1:
+
+PROJECT CONTEXT:
+
+I am building a seminar web project for solar energy project schedule management.
+
+Phase 1 is completed:
+- CPMEngine is fully implemented in /js/cpm-logic.js
+- It includes: Topological Sort, Forward Pass, Backward Pass, Slack, Critical Path
+- The engine is already tested and working correctly
+- I use ES Modules (export default)
+- CPMEngine has a run() method that returns:
+  {
+    tasks: [{id, ES, EF, LS, LF, Slack}],
+    criticalPath: [],
+    projectDuration: number
+  }
+
+Constraints:
+- Do NOT reimplement CPM logic
+- Do NOT call internal methods manually (use run())
+- Do NOT import JSON (browser environment)
+- Must use <script type="module">
+
+---
+
+TASK:
+
+Create simulator.html to display CPM results.
+
+Requirements:
+
+1. Layout:
+- A simple table showing:
+  Task ID | ES | EF | LS | LF | Slack
+
+2. Additional info:
+- Show Critical Path (as text)
+- Show Project Duration
+
+3. Data:
+- Use hardcoded sample data (JS object inside script)
+
+4. Logic:
+- Import CPMEngine from /js/cpm-logic.js
+- Run engine.run()
+- Render results into HTML
+
+5. Code style:
+- Clean, simple, beginner-friendly
+- Comment in Vietnamese
+
+6. No CSS styling needed (focus on functionality)
+
+---
+
+OUTPUT:
+- Full simulator.html file
+- Ready to run with Live Server
+
+
+Prompt 2:
+
+"Hãy tạo file simulator.html sử dụng HTML5 và CSS3 (Vanilla CSS).
+
+Giao diện cần hiện đại, chuyên nghiệp theo chủ đề năng lượng mặt trời.
+
+Cấu trúc gồm: Một khu vực hiển thị thông tin dự án (tên, công suất), một bảng (Table) để hiển thị danh sách Task với các cột: ID, Tên, Duration, ES, EF, LS, LF, Slack.
+
+Thêm một khu vực 'Dashboard' hiển thị: Tổng thời gian dự án và Danh sách các công việc thuộc Đường găng (Critical Path).
+
+Lưu ý: File này phải sử dụng <script type="module"> để sau này kết nối với cpm-logic.js. Sử dụng dữ liệu mẫu từ DATA_SCHEMA.md để dựng layout."
+
+
+Prompt 3:
+
+
+"Hãy nâng cấp toàn diện file simulator.html và style.css theo các yêu cầu sau:
+
+1. Fix Logic hiển thị: > - Sửa lỗi hiển thị undefined ở cột Tên và Duration bằng cách đảm bảo dữ liệu trong result.tasks được kết hợp đầy đủ với thông tin từ projectData.tasks.
+
+2. Cải thiện UI (Style hiện đại):
+
+Sử dụng CSS Flexbox/Grid để tạo bố cục Dashboard chuyên nghiệp.
+
+Header: Làm thanh bar nhỏ gọn phía trên với logo (nếu có) và tên dự án.
+
+Project Info Cards: Hiển thị Tên dự án, Công suất, Tổng thời gian theo dạng thẻ (Cards) đặt cạnh nhau ở trên cùng.
+
+Task Table: >   + Thiết kế bảng hiện đại, loại bỏ border="1".
+
+Những dòng có Slack = 0 (nằm trên đường găng) phải được tô màu nền nhẹ hoặc đổi màu chữ sang màu cam/đỏ để cảnh báo.
+
+Thêm một cột 'Trạng thái' hiển thị badge 'Critical' cho các task này.
+
+Font chữ: Sử dụng các font hiện đại như 'Inter' hoặc 'Segoe UI'.
+
+3. Cấu trúc Code: > - Giữ nguyên kiến trúc <script type="module">.
+
+Viết CSS vào file css/style.css riêng biệt, sử dụng biến CSS (variables) cho màu sắc để dễ quản lý."

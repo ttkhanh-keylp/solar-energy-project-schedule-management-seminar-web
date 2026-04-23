@@ -1,0 +1,9 @@
+@workspace bạn hãy toàn bộ thư mục dự án của tôi để nắm ngữ cảnh và tiến độ dự án của tôi. Tóm tắt lại cho tôi biết các ý sau: đây là dự án gì, mục tiêu chính của dự án? vai trò của bạn là gì? tóm tắt ngắn gọn các nội dung cần thực hiện trong dự án? trạng thái hiện tại của dự án?bước tiếp theo sẽ thực hiện nội dung nào?
+
+
+"Hãy phân tích cấu trúc và ngữ cảnh dự án hiện tại dựa trên các tệp tin trong không gian làm việc. Vui lòng thực hiện các bước sau:
+Quét không gian làm việc: Đọc tất cả các tệp trong thư mục hiện tại, tập trung vào thư mục /js, /css và các tệp markdown ở thư mục gốc (PROJECT_STATE.md, PROJECT_CONTEXT.md).
+Xác định ngữ cảnh: Xác định logic cốt lõi trong cpm-logic.js, cách xử lý dữ liệu trong data-processor.js và cấu trúc giao diện (UI) trong simulator.html.
+Trạng thái dự án: Tham chiếu PROJECT_STATE.md và PROJECT_LOGBOOK.md để hiểu các cập nhật mới nhất, các tác vụ còn tồn đọng và giai đoạn phát triển hiện tại.
+Công nghệ sử dụng (Tech Stack): Xác nhận sự tương tác giữa frontend (HTML/CSS/JS) và bất kỳ thành phần AI nào được tích hợp (được tham chiếu trong chatbot-config.js và ai-lab.html).
+Sau khi quét xong, hãy cung cấp một bản tóm tắt ngắn gọn về 'Trạng thái hiện tại' của dự án và chờ hướng dẫn tiếp theo của tôi để tối ưu hóa UI/UX."
